@@ -367,7 +367,11 @@ footer { color:var(--sub); font-size:13px; margin-top:40px; }
     localStorage.setItem(KEY + '-test', '1'); localStorage.removeItem(KEY + '-test');
     done = JSON.parse(localStorage.getItem(KEY)) || {};
   } catch (e) { canSave = false; }
-  function save() { if (canSave) { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} } }
+  function save() {
+    if (!canSave) return;
+    try { localStorage.setItem(KEY, JSON.stringify(done)); }
+    catch (e) { var hs = document.querySelector('.howto .save'); if (hs) hs.textContent = '（保存に失敗したため、閉じると消える場合があります）'; }
+  }
   if (!canSave) {
     var hs = document.querySelector('.howto .save');
     if (hs) hs.textContent = '（このブラウザでは保存できないため、閉じると消えます）';
@@ -394,6 +398,7 @@ footer { color:var(--sub); font-size:13px; margin-top:40px; }
     b.textContent = '✓';
     li.appendChild(b);
     b.addEventListener('click', function () {
+      if (canSave) { try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {} }
       if (done[id]) { delete done[id]; } else { done[id] = 1; }
       save(); render();
     });
