@@ -134,6 +134,19 @@ footer { color:var(--sub); font-size:13px; margin-top:40px; }
   <li><a href="https://tech-camp.in/note/technology/18730/">ターミナルとは？（TECH CAMP）</a><span class="tag">日本語</span><span>そもそもターミナルが何なのかをやさしく解説</span></li>
 </ul>
 
+<h3 id="claude-md">最初にやる設定：「自分の説明書」CLAUDE.md</h3>
+<p class="note">Claude Code は作業のたびに前の会話を覚えていません。<b>CLAUDE.md</b> に「自分はどんな人で、何をしたいか、どうしてほしいか」を書いておくと、毎回の作業の最初に自動で読んでくれます。</p>
+<ul class="plain">
+  <li><b>全部の作業に効かせる</b>：<code>~/.claude/CLAUDE.md</code>（ホームフォルダの .claude フォルダの中）。自分のこと・好み・いつものルールを書く。</li>
+  <li><b>そのフォルダの作業だけ</b>：作業フォルダの <code>CLAUDE.md</code>。フォルダで <code>/init</code> と打つとひな形を自動で作成。</li>
+  <li><b>開いて直す</b>：<code>/memory</code>　<b>読み込まれたか確認</b>：<code>/context all</code> の「Memory files」</li>
+  <li><b>コツ</b>：200行以内で短く具体的に。同じ注意を2回したら「CLAUDE.md に追加して」と頼む。</li>
+</ul>
+<ul>
+  <li><a href="https://hirokimi-ai.github.io/ai-agent-hajimete/#claude-md">作り方（質問に答えるだけで作ってもらう頼み方・ひな形つき）</a><span class="tag">姉妹サイト</span><span>コピーして Claude Code に貼るだけで、自分専用の CLAUDE.md を作ってもらえます。</span></li>
+  <li><a href="https://code.claude.com/docs/ja/memory">Claude がプロジェクトを記憶する方法（公式）</a><span class="tag">公式・日本語</span><span>置き場所ごとの違い、/init、/memory、自動メモリの詳しい説明。</span></li>
+</ul>
+
 <h3>Git（変更履歴の管理）</h3>
 <ul>
   <li><a href="https://backlog.com/ja/git-tutorial/">サルでもわかる Git 入門</a><span class="tag">日本語</span><span>イラスト付きで Git の考え方を解説する定番サイト。Claude が「コミットしました」と言ったときの意味がわかるようになります</span></li>
