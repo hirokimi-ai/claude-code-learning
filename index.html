@@ -10,6 +10,7 @@
 @media (prefers-color-scheme: dark) { :root { --bg:#1f1e1d; --card:#2a2927; --ink:#f0eee6; --sub:#a8a69c; --line:#3a3936; --accent-soft:#4a3229; --ok:#7fb08c; } }
 * { box-sizing:border-box; }
 html { scroll-padding-top:150px; }
+@media (max-width:600px) { html { scroll-padding-top:190px; } }
 body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 -apple-system, "Hiragino Sans", sans-serif; -webkit-text-size-adjust:100%; }
 a { color:var(--accent); }
 .top { position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--line); }
@@ -80,6 +81,11 @@ body.searching .ph { font-size:18px; margin-top:24px; }
 .hide { display:none !important; }
 mark { background:var(--accent-soft); color:inherit; border-radius:2px; }
 #noresult { color:var(--sub); padding:24px 0; }
+ul.plain { display:block; list-style:disc; padding-left:22px; }
+ul.plain li { background:none; border:none; padding:3px 0; }
+ol.steps { list-style:decimal; display:block; padding:10px 16px 10px 36px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+ol.steps li { background:none; border:none; padding:4px 0; display:list-item; }
+code { font-size:13px; background:var(--line); padding:1px 5px; border-radius:4px; overflow-wrap:anywhere; user-select:all; -webkit-user-select:all; }
 footer { color:var(--sub); font-size:13px; margin-top:40px; }
 @media (max-width:600px) { .ph { font-size:20px; } li { padding-right:50px; } .pager a { font-size:14px; } }
 </style>
@@ -108,7 +114,7 @@ footer { color:var(--sub); font-size:13px; margin-top:40px; }
 <a class="card" href="#videos"><b>2</b><span class="t">動画で学ぶ</span><span class="d">まずは「定番」の長めの入門を1本通しで。慣れてきたら「次の一歩」へ。</span><span class="cnt" data-count="videos"></span></a>
 <a class="card" href="#docs"><b>3</b><span class="t">公式ドキュメント・無料コースで学ぶ</span><span class="d">最も正確で最新の情報。動画で全体像をつかんだあとに読むと理解しやすいです。</span><span class="cnt" data-count="docs"></span></a>
 <a class="card" href="#tips"><b>4</b><span class="t">使いこなしTips</span><span class="d">日本語記事 → 英語の Tips → 有名ブロガーの使い方の順に。英語は Safari の翻訳（アドレスバーの「ぁあ」）が便利です。</span><span class="cnt" data-count="tips"></span></a>
-<a class="card" href="#extend"><b>5</b><span class="t">プラグイン・Skills・Hooks・MCP で拡張する</span><span class="d">自分の仕事に合わせて Claude Code をカスタマイズします。</span><span class="cnt" data-count="extend"></span></a>
+<a class="card" href="#extend"><b>5</b><span class="t">プラグイン・Skills・Hooks・MCP で拡張する</span><span class="d">自分の仕事に合わせて Claude Code をカスタマイズします。MCP の実例として Higgsfield（画像・動画づくり）のつなぎ方も。</span><span class="cnt" data-count="extend"></span></a>
 <a class="card" href="#api"><b>6</b><span class="t">Claude API・Agent SDK</span><span class="d">プログラムから Claude を呼び出す方法。エージェント作りの土台になります。</span><span class="cnt" data-count="api"></span></a>
 <a class="card" href="#agents"><b>7</b><span class="t">AIエージェントを自分で作る</span><span class="d">考え方 → 小さく自作 → Agent SDK → ツール追加の順に進みます。Python の基本（「準備」タブ）を先に済ませておくとスムーズです。</span><span class="cnt" data-count="agents"></span></a>
 <a class="card" href="#more"><b>8</b><span class="t">もっと深く：GitHub まとめ・コミュニティ</span><span class="d">ツールやワークフローの宝庫。気になったものを拾い読みでOK。</span><span class="cnt" data-count="more"></span></a>
@@ -275,6 +281,50 @@ footer { color:var(--sub); font-size:13px; margin-top:40px; }
   <li><a href="https://modelcontextprotocol.io/">Model Context Protocol 公式サイト</a><span>MCP の仕様とサーバー一覧</span></li>
   <li><a href="https://www.anthropic.com/news/claude-code-plugins">Anthropic ニュース：Claude Code plugins</a><span>プラグイン機能の紹介記事</span></li>
   <li><a href="https://www.datacamp.com/tutorial/how-to-build-claude-code-plugins">DataCamp：How to build Claude Code plugins</a><span>プラグイン自作チュートリアル</span></li>
+</ul>
+</div>
+<div class="block" id="higgsfield">
+<h2>MCP の実例：Higgsfield（画像・動画づくり）</h2>
+<p class="note">Higgsfield は画像・動画を作る AI サービスです。MCP でつなぐと、Claude との会話の中で「バナー画像を作って」「この写真を4Kにして」と頼むだけで、Higgsfield の生成ツールを Claude が代わりに操作してくれます。<b>MCP が実際にどう役立つか</b>を体感するのにちょうどいい例です。</p>
+
+<h3>できること</h3>
+<ul class="plain">
+  <li>画像・短い動画の生成（35以上のモデルから、指定しなければ Claude が用途に合わせて選ぶ）</li>
+  <li>手持ちの画像・動画の高画質化（最大4K）、背景の削除、画像の拡張</li>
+  <li>ナレーション音声の作成、広告を別の言語や別のサイズ向けに作り直す、など</li>
+</ul>
+
+<h3>つなぎ方 ①：Claude アプリ（デスクトップ / Web）</h3>
+<ol class="steps">
+  <li>Claude で <b>カスタマイズ → コネクタ → カスタムコネクタを追加</b> を開く</li>
+  <li>名前に <code>Higgsfield</code>、URL に <code>https://mcp.higgsfield.ai/mcp</code> を入れて「接続」（他人から送られてきた URL は使わない）</li>
+  <li>開いた画面で Higgsfield にログイン</li>
+  <li>新しいチャットで「Higgsfield のクレジット残高は？」と聞いて、答えが返ってくれば接続完了</li>
+</ol>
+
+<h3>つなぎ方 ②：Claude Code</h3>
+<p class="note">Higgsfield 公式は、CLI とスキルを入れる方法を案内しています。次の文を Claude Code にそのまま貼れば、Claude Code が設定してくれます（公式ページの文面の日本語訳）。</p>
+<ol class="steps">
+  <li>「Higgsfield をセットアップして。① <code>npm i -g @higgsfield/cli</code> で CLI を入れる ② <code>higgsfield auth login</code> でブラウザからログイン ③ <code>npx skills add higgsfield-ai/skills</code> でスキルを入れる。終わったら教えて」</li>
+</ol>
+
+<h3>使う前に知っておくこと</h3>
+<ul class="plain">
+  <li><b>有料プランが必要で、生成のたびにクレジット（＝お金）を消費します。</b> Higgsfield のサイト上の「無制限」や無料生成は、MCP 経由では使えません。頼むときは「先に必要なクレジット数を見せて、OK を待って」と付けるのがおすすめ。</li>
+  <li><b>生成したものの責任は自分にあります</b>（MCP 経由の利用は Higgsfield の開発者向け規約の対象）。商用利用できるかはプランによるので、料金ページで確認を。</li>
+  <li>チャットに添付した画像は、自動では Higgsfield に渡りません。Claude に「Higgsfield のアップロード画面を開いて」と頼み、そこからアップロードします。</li>
+  <li>実在の商品や人物の写真を加工するときは、見た目を偽らないこと（例：売り物の車の傷を消す、など）。</li>
+</ul>
+
+<h3>参考リンク</h3>
+<ul>
+  <li><a href="https://higgsfield.ai/mcp">Higgsfield MCP 公式ページ</a><span class="tag">公式・英語</span><span>Claude / Claude Code それぞれのつなぎ方と、できることの一覧</span></li>
+  <li><a href="https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-connect-higgsfield-to-ai-agent">How to Connect Higgsfield to Claude</a><span class="tag">公式ヘルプ</span><span>Claude アプリでの接続手順</span></li>
+  <li><a href="https://higgsfield.ai/creator-hub/help-center/integrations/what-is-higgsfield-mcp">What is Higgsfield MCP?</a><span class="tag">公式ヘルプ</span><span>クレジットの仕組み、Web 版との違い、規約</span></li>
+  <li><a href="https://higgsfield.ai/cli">Higgsfield CLI（Claude Code 向け）</a><span class="tag">公式</span><span>Claude Code に貼るセットアップ文</span></li>
+  <li><a href="https://higgsfield.ai/blog/claude-higgsfield-mcp-creative-studio">Claude × Higgsfield MCP 活用ガイド</a><span class="tag">公式ブログ</span><span>Claude からの使い方の実例</span></li>
+  <li><a href="https://higgsfield.ai/pricing">Higgsfield 料金プラン</a><span>MCP が使えるプランと商用利用の可否を確認</span></li>
+  <li><a href="https://www.youtube.com/watch?v=3CjCfVbD1oA">パソコン博士TAIKI「Claude Codeを使った次世代AI活用法！【最強MCP Higgsfield】」</a><span class="tag">日本語動画</span><span>Claude Code と Higgsfield をつないで使う様子を日本語で</span></li>
 </ul>
 </div>
 <nav class="pager"></nav>
@@ -485,8 +535,8 @@ footer { color:var(--sub); font-size:13px; margin-top:40px; }
     document.body.classList.toggle('searching', !!term);
     searchables.forEach(function (el) { el.classList.toggle('hide', !!term && el.dataset.text.indexOf(term) < 0); });
     var any = false;
-    document.querySelectorAll('.panel ul, .panel dl').forEach(function (list) {
-      var vis = !term || list.querySelector(':scope > li:not(.hide), :scope > div:not(.hide)');
+    document.querySelectorAll('.panel ul, .panel ol, .panel dl').forEach(function (list) {
+      var vis = !term || list.querySelector(':scope > li[data-id]:not(.hide), :scope > div:not(.hide)');
       list.classList.toggle('hide', !vis);
       if (term && vis) any = true;
       // hide the heading/note right before an emptied list
@@ -499,9 +549,9 @@ footer { color:var(--sub); font-size:13px; margin-top:40px; }
     });
     panels.forEach(function (p) {
       if (p.dataset.panel === 'home') return;
-      p.classList.toggle('hide', !!term && !p.querySelector('li:not(.hide), .glossary > div:not(.hide)'));
+      p.classList.toggle('hide', !!term && !p.querySelector('li[data-id]:not(.hide), .glossary > div:not(.hide)'));
       p.querySelectorAll('.block').forEach(function (b) {
-        b.classList.toggle('hide', !!term && !b.querySelector('li:not(.hide), .glossary > div:not(.hide)'));
+        b.classList.toggle('hide', !!term && !b.querySelector('li[data-id]:not(.hide), .glossary > div:not(.hide)'));
       });
     });
     document.getElementById('noresult').hidden = !term || any;
