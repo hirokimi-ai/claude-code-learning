@@ -97,7 +97,7 @@ footer { color:var(--sub); font-size:13px; margin-top:40px; }
     <input id="q" type="search" placeholder="検索（例：MCP、Python、動画）" aria-label="リンクを検索">
   </div>
   <div class="progress"><div class="ptrack"><div class="pfill"></div></div><span class="ptext"></span></div>
-  <nav class="tabs" aria-label="学習ステップ"><a class="tab" href="#home" data-tab="home"><span class="n">0</span>はじめに<span class="tc" data-count="home"></span></a><a class="tab" href="#prep" data-tab="prep"><span class="n">1</span>準備<span class="tc" data-count="prep"></span></a><a class="tab" href="#videos" data-tab="videos"><span class="n">2</span>動画で学ぶ<span class="tc" data-count="videos"></span></a><a class="tab" href="#docs" data-tab="docs"><span class="n">3</span>公式で学ぶ<span class="tc" data-count="docs"></span></a><a class="tab" href="#tips" data-tab="tips"><span class="n">4</span>使いこなしTips<span class="tc" data-count="tips"></span></a><a class="tab" href="#extend" data-tab="extend"><span class="n">5</span>拡張する<span class="tc" data-count="extend"></span></a><a class="tab" href="#api" data-tab="api"><span class="n">6</span>API<span class="tc" data-count="api"></span></a><a class="tab" href="#agents" data-tab="agents"><span class="n">7</span>エージェントを作る<span class="tc" data-count="agents"></span></a><a class="tab" href="#more" data-tab="more"><span class="n">8</span>もっと深く<span class="tc" data-count="more"></span></a><a class="tab" href="#words" data-tab="words"><span class="n">?</span>用語集<span class="tc" data-count="words"></span></a></nav>
+  <nav class="tabs" aria-label="学習ステップ"><a class="tab" href="#home" data-tab="home"><span class="n">0</span>はじめに<span class="tc" data-count="home"></span></a><a class="tab" href="#prep" data-tab="prep"><span class="n">1</span>準備<span class="tc" data-count="prep"></span></a><a class="tab" href="#videos" data-tab="videos"><span class="n">2</span>動画で学ぶ<span class="tc" data-count="videos"></span></a><a class="tab" href="#docs" data-tab="docs"><span class="n">3</span>公式で学ぶ<span class="tc" data-count="docs"></span></a><a class="tab" href="#tips" data-tab="tips"><span class="n">4</span>使いこなしTips<span class="tc" data-count="tips"></span></a><a class="tab" href="#extend" data-tab="extend"><span class="n">5</span>拡張する<span class="tc" data-count="extend"></span></a><a class="tab" href="#api" data-tab="api"><span class="n">6</span>API<span class="tc" data-count="api"></span></a><a class="tab" href="#agents" data-tab="agents"><span class="n">7</span>エージェントを作る<span class="tc" data-count="agents"></span></a><a class="tab" href="#more" data-tab="more"><span class="n">8</span>もっと深く<span class="tc" data-count="more"></span></a><a class="tab" href="#new" data-tab="new"><span class="n">9</span>最新機能<span class="tc" data-count="new"></span></a><a class="tab" href="#words" data-tab="words"><span class="n">?</span>用語集<span class="tc" data-count="words"></span></a></nav>
 </header>
 <main>
 <div id="noresult" hidden>見つかりませんでした。別の言葉で探してみてください。</div>
@@ -118,6 +118,7 @@ footer { color:var(--sub); font-size:13px; margin-top:40px; }
 <a class="card" href="#api"><b>6</b><span class="t">Claude API・Agent SDK</span><span class="d">プログラムから Claude を呼び出す方法。エージェント作りの土台になります。</span><span class="cnt" data-count="api"></span></a>
 <a class="card" href="#agents"><b>7</b><span class="t">AIエージェントを自分で作る</span><span class="d">考え方 → 小さく自作 → Agent SDK → ツール追加の順に進みます。Python の基本（「準備」タブ）を先に済ませておくとスムーズです。</span><span class="cnt" data-count="agents"></span></a>
 <a class="card" href="#more"><b>8</b><span class="t">もっと深く：GitHub まとめ・コミュニティ</span><span class="d">ツールやワークフローの宝庫。気になったものを拾い読みでOK。</span><span class="cnt" data-count="more"></span></a>
+<a class="card" href="#new"><b>9</b><span class="t">最新機能を追いかける</span><span class="d">毎週のように増える新機能の、追いかけ方と最近の注目機能。全部覚えなくてOK、気になったものを1つずつ。</span><span class="cnt" data-count="new"></span></a>
 <a class="card" href="#words"><b>辞典</b><span class="t">用語ミニ辞典</span><span class="d">わからない言葉が出てきたらここへ。載っていない言葉は Claude に「〇〇ってなに？」と聞くのが一番早いです。</span><span class="cnt" data-count="words"></span></a>
 </div>
 </section>
@@ -427,6 +428,56 @@ footer { color:var(--sub); font-size:13px; margin-top:40px; }
   <li><a href="https://github.com/zebbern/claude-code-guide">claude-code-guide</a><span>コマンドリファレンスと例</span></li>
   <li><a href="https://www.reddit.com/r/ClaudeAI/">Reddit r/ClaudeAI</a><span>ユーザーの活用事例・Q&amp;A</span></li>
 </ul>
+</div>
+<nav class="pager"></nav>
+</section>
+<section class="panel" data-panel="new">
+<h1 class="ph"><span class="n">9</span>最新機能を追いかける</h1>
+<p class="lead">Claude は毎週のように新しい機能が増えます。全部を追う必要はありません。「どこを見れば最新が分かるか」を知っておき、気になったものを1つずつ試すのがコツです。</p>
+<div class="block" id="news-sources">
+<h2>最新情報はここを見る（公式の更新情報）</h2>
+<ul>
+  <li><a href="https://claude.com/changelog">Claude の更新情報（changelog）</a><span class="tag">公式</span><span>Claude アプリ・Claude Code・API などの新機能が新しい順に並ぶ公式ページ。英語なので Safari の翻訳で</span></li>
+  <li><a href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md">Claude Code の変更履歴（GitHub）</a><span class="tag">公式</span><span>Claude Code のバージョンごとの細かい変更点。Claude Code を起動して、入力欄に <code>/release-notes</code> と入れても見られる</span></li>
+  <li><a href="https://www.anthropic.com/news">Anthropic のニュース</a><span class="tag">公式</span><span>新しいモデルや大きな発表はここに出る</span></li>
+  <li><a href="https://academy.claude.com/courses">Claude Academy の講座一覧</a><span class="tag">公式・無料</span><span>新機能に合わせて講座も更新される。新しい講座が増えていないかときどき確認</span></li>
+</ul>
+<p class="note">いちばん簡単なのは、Claude Code に「最近の Claude Code の新機能を、初心者向けに3つ教えて。公式の更新情報を見て確かめてね」と頼むこと。調べてまとめてくれます。</p>
+</div>
+<div class="block" id="new-app">
+<h2>最近の注目機能：Claude アプリ（2026年10〜12月）</h2>
+<ul>
+  <li><a href="https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6">新モデル Claude Opus 5.6・Sonnet 5.6（12月）</a><span class="tag">新モデル</span><span>前の 5.5 より賢くなったモデル。有料プランで使え、Sonnet 5.6 は無料プランでも使える</span></li>
+  <li><a href="https://claude.com/changelog/claude-design-built-into-claude">Claude Design がチャットの中で使えるように（12月）</a><span>どのチャットからでもデザイン作りを始められる。別サイトだった claude.ai/design は12月14日に終了。無料プランから</span></li>
+  <li><a href="https://claude.com/changelog/claude-sheets-is-generally-available">Claude Sheets：表計算を作ってくれる（12月）</a><span>「家計簿を作って」「進み具合の管理表を作って」と頼むと、数式つきの表ができる。無料プランも順次</span></li>
+  <li><a href="https://claude.com/changelog/files-now-work-with-connectors">コネクタでファイルのやりとり（12月）</a><span>つないだアプリ（Google ドライブなど）へファイルを送ったり、そこから保存したりできる。最初の送信前には確認が出る</span></li>
+  <li><a href="https://claude.com/changelog/request-work-in-voice-mode">音声で話しながら資料作りを頼める（12月・ベータ）</a><span>声で「この内容でスライドを作って」と頼むと、話している間に作ってくれる。Pro 以上</span></li>
+  <li><a href="https://claude.com/changelog/your-library">「ライブラリ」：昔のチャットと作品をひとまとめに（12月）</a><span>左のメニューの「Artifacts」が「Your library」に。無料プランから</span></li>
+  <li><a href="https://claude.com/changelog/plugins-page">プラグイン・スキル・コネクタが1つのページに（11月）</a><span>左のメニューの「Customize」が「Plugins」になり、全部ここから探して入れられる。無料プランから</span></li>
+  <li><a href="https://claude.com/changelog/install-claude-artifacts-as-apps">作った作品をアプリとしてインストール（11月・ベータ）</a><span>Claude で作ったツールを、Mac や Windows のアプリのように自分のアイコンで開ける</span></li>
+  <li><a href="https://claude.com/changelog/connect-multiple-google-accounts">Google アカウントを複数つなげる（12月・ベータ）</a><span>仕事用と個人用の Gmail・カレンダーを1つのチャットで扱える</span></li>
+</ul>
+</div>
+<div class="block" id="new-code">
+<h2>最近の注目機能：Claude Code</h2>
+<ul>
+  <li><a href="https://code.claude.com/docs/ja/model-config">モデルと「考える深さ」の切り替え</a><span class="tag">公式</span><span>Claude Code の入力欄に <code>/model</code> と入れるとモデル、<code>/effort</code> で考える深さを変えられる。選べるモデルは契約プランによって違う</span></li>
+  <li><a href="https://claude.com/changelog/claude-code-ultrathink">「ultrathink」と書くと1回だけ深く考える（10月）</a><span>難しい質問のときだけ、頼む文に ultrathink と入れると、その1回だけじっくり考えてくれる（対応しているモデルのみ）</span></li>
+  <li><a href="https://claude.com/changelog/voice-conversations-in-claude-code">Claude Code と声で会話（12月・ベータ）</a><span>Web とデスクトップアプリの Claude Code で「Talk to Claude」を選ぶと、声でやりとりできる。Pro 以上</span></li>
+  <li><a href="https://claude.com/changelog/add-connectors-from-your-terminal">ターミナルからコネクタを追加（12月）</a><span><code>claude mcp add --web 名前 https://〜</code> の形で MCP サーバーを claude.ai のコネクタとして登録。最後はブラウザで確認して完了。アプリ側でも使えるようになる。有料プラン</span></li>
+  <li><a href="https://claude.com/changelog/claude-code-idle-compaction">長い会話を放っておくと自動で要約（10月）</a><span>長い会話のまま約1時間放置すると、自動で /compact してくれる。「Compacted while idle」と表示される</span></li>
+  <li><a href="https://claude.com/changelog/vs-code-new-look">VS Code 版の見た目が新しく（12月）</a><span>チャット画面と会話一覧が見やすくなった</span></li>
+  <li><a href="https://claude.com/changelog/vs-code-reads-terminal-and-tabs">VS Code のターミナルの中身を読んでくれる（12月）</a><span>エラーをコピペしなくても「なんでビルドが失敗したの？」と聞けば、ターミナルを見て原因を一緒に調べてくれる</span></li>
+  <li><a href="https://claude.com/changelog/claude-code-block-outside-edits">作業フォルダ以外を書き換えさせない設定（10月）</a><span>うっかり別の場所のファイルを変えられないようにする安全のための設定</span></li>
+</ul>
+</div>
+<div class="block" id="new-notice">
+<h2>これから変わること（お知らせ）</h2>
+<ul>
+  <li><a href="https://claude.com/changelog/auto-mode-changes-february-16">2027年2月16日：Auto モードの仕組みが変わる</a><span class="tag">要確認</span><span>Auto モードを使い続けるには、Claude Code と Claude デスクトップアプリを新しい版に更新しておく。必要なバージョンは公式の案内で確認を</span></li>
+  <li><a href="https://claude.com/changelog/claude-code-advisor-turns-off-by-default">2027年1月5日：試験機能「advisor」が初期設定でオフに</a><span>ほとんどの人には影響なし。別の意見がほしいときはサブエージェントを使うよう案内されている</span></li>
+</ul>
+<p class="note">新機能は「ベータ（お試し版）」や「一部の国・プランから順番に」のことが多く、日本ではまだ使えない場合もあります。見つからなければ、少し待ってからもう一度探してみてください。ここに載せたのは2026年12月時点の情報です。</p>
 </div>
 <nav class="pager"></nav>
 </section>
